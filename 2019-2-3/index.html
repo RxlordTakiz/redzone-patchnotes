@@ -437,6 +437,31 @@
     }
     .callout strong { color: var(--ivory-pure); }
 
+    /* Hotfix Top Notice */
+    .hotfix-banner {
+      padding: 16px 20px;
+      margin: 0 0 24px;
+      background: linear-gradient(90deg, rgba(217, 161, 74, 0.14) 0%, rgba(224, 98, 68, 0.08) 45%, rgba(20, 19, 18, 0.96) 100%);
+      border: 1px solid rgba(217, 161, 74, 0.45);
+      border-left: 3px solid var(--amber);
+      color: var(--text-body);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+    .hotfix-banner-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .badge-amber {
+      color: #F0C475;
+      border-color: rgba(217, 161, 74, 0.55);
+      background: rgba(217, 161, 74, 0.14);
+    }
+    .hotfix-banner strong { color: var(--ivory-pure); }
+
     /* Screenshot Figures & Galleries */
     .media-grid {
       display: grid;
@@ -1013,6 +1038,17 @@
       </div>
     </section>
 
+    <!-- HOTFIX 2019.2.4 NOTICE -->
+    <aside class="hotfix-banner bracketed" role="note" aria-label="Уведомление о хотфиксе 2019.2.4">
+      <div class="hotfix-banner-head">
+        <span class="badge badge-amber">ХОТФИКС 2019.2.4</span>
+        <span class="badge">ОПТИМИЗАЦИЯ FPS</span>
+      </div>
+      <p>
+        <strong>Хотфикс 2019.2.4:</strong> новая 3D-погода, объёмные облака и капли временно откачены к базовой системе ради стабильно высокого FPS — полноценная объёмная погода вернётся вместе с переходом на собственный рендер REDZONE. Все остальные изменения 2019.2.3 (3D-звук, звуки ЧЗО, ребаланс отдачи, киллтаб, лаунчер 1.0.42.0 и багфиксы) работают в полном объёме.
+      </p>
+    </aside>
+
     <!-- TABLE OF CONTENTS -->
     <nav class="toc-box bracketed" aria-label="Содержание">
       <div class="toc-head">
@@ -1077,6 +1113,7 @@
       <div class="sec-header">
         <span class="sec-num accent-terra">01</span>
         <h2>Объёмная 3D-погода, молнии и Выброс</h2>
+        <span class="badge badge-amber" style="margin-left:auto;">Временно откачено в 2019.2.4</span>
       </div>
       <p class="sec-intro">
         Погодная система переведена на единый <strong>10-стадийный цикл</strong> (ясно, облачно, пасмурно, морось, лёгкий дождь, ливень, гроза, туман, снег, метель) со сферическим 3D-небом, объёмными многослойными 3D-облаками, стелющимся 3D-туманом и плавными атмосферными переходами.
