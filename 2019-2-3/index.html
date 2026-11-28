@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0C0B">
+  <title>REDZONE 2019.2.3 — Патчноут [28.11.2026]</title>
+  <meta name="description" content="Обновление REDZONE 2019.2.3: объёмная 3D-погода, молнии и 4-фазный Выброс, пространственный 3D-звук и 7 новых звуков попаданий/убийств ЧЗО, ребаланс отдачи всех 117 стволов, обновлённый экран смерти, уровни заражений 100–400, ребаланс 148 костюмов и большой пакет исправлений.">
+
+  <!-- OpenGraph / VK / Telegram / Discord -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="REDZONE">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="REDZONE 2019.2.3 — Патчноут [28.11.2026]">
+  <meta property="og:description" content="Объёмная 3D-погода, молнии и Выброс • 3D-звук и 7 звуков ЧЗО • Ребаланс отдачи всех 117 стволов (−20% / −50%) • Новый экран смерти • Заражения 100–400 и 148 костюмов • UDP-транспорт и исправления.">
+  <meta property="og:url" content="https://rxlordtakiz.github.io/redzone-patchnotes/2019-2-3/">
+  <meta property="og:image" content="https://rxlordtakiz.github.io/redzone-patchnotes/2019-2-3/assets/img/00_hero_cover_redzone_2019_2_3.png">
+  <meta property="og:image:secure_url" content="https://rxlordtakiz.github.io/redzone-patchnotes/2019-2-3/assets/img/00_hero_cover_redzone_2019_2_3.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="REDZONE 2019.2.3 — Обложка патчноута от 28.11.2026">
+  <meta property="article:published_time" content="2026-11-28T20:00:00+03:00">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="REDZONE 2019.2.3 — Патчноут [28.11.2026]">
+  <meta name="twitter:description" content="Объёмная 3D-погода и Выброс, пространственный 3D-звук и 7 звуков ЧЗО, ребаланс отдачи всех 117 стволов, новый Киллтаб, заражения 100–400 и исправления.">
+  <meta name="twitter:image" content="https://rxlordtakiz.github.io/redzone-patchnotes/2019-2-3/assets/img/00_hero_cover_redzone_2019_2_3.png">
+
+  <link rel="canonical" href="https://rxlordtakiz.github.io/redzone-patchnotes/2019-2-3/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230D0C0B'/%3E%3Crect x='4' y='52' width='56' height='4' fill='%23E06244'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-weight='800' font-size='28' fill='%23EBE7E0'%3ERZ%3C/text%3E%3C/svg%3E">
+
+  <style>
+    :root {
+      --bg-void: #0A0908;
+      --bg-main: #0D0C0B;
+      --bg-surface: #141312;
+      --bg-elevated: #1A1816;
+      --bg-hover: #211F1C;
+      --border: #2C2926;
+      --border-strong: #3F3B37;
+      --ivory: #EBE7E0;
+      --ivory-pure: #F7F4EE;
+      --text-body: #D6D0C6;
+      --text-muted: #9E968B;
+      --text-dim: #716A61;
+      --terra: #E06244;
+      --terra-soft: rgba(224, 98, 68, 0.13);
+      --terra-border: rgba(224, 98, 68, 0.42);
+      --cyan: #4DBBE0;
+      --cyan-soft: rgba(77, 187, 224, 0.12);
+      --cyan-border: rgba(77, 187, 224, 0.40);
+      --sage: #58B87E;
+      --sage-soft: rgba(88, 184, 126, 0.12);
+      --amber: #D9A14A;
+      --amber-soft: rgba(217, 161, 74, 0.12);
+      --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'Cascadia Mono', 'JetBrains Mono', Consolas, ui-monospace, SFMono-Regular, monospace;
+      --radius: 2px;
+      --max-w: 1020px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(ellipse 85% 420px at 50% -60px, rgba(224, 98, 68, 0.10), transparent 72%),
+        linear-gradient(rgba(235, 231, 224, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(235, 231, 224, 0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+      color: var(--text-body);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(13, 12, 11, 0.90);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ivory);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 8px;
+      height: 18px;
+      background: var(--terra);
+      display: inline-block;
+    }
+    .brand-ver {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      padding: 2px 6px;
+      letter-spacing: 0.04em;
+    }
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      flex: 1;
+      padding-bottom: 1px;
+    }
+    .nav-pills::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      white-space: nowrap;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border: 1px solid transparent;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .nav-pill:hover, .nav-pill.active {
+      color: var(--ivory);
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+    .nav-pill.active {
+      border-bottom-color: var(--terra);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 24px 16px 72px;
+    }
+
+    /* Tactical Bracket Utility */
+    .bracketed {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+    }
+    .bracketed::before, .bracketed::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .bracketed::before {
+      top: -1px; left: -1px;
+      border-top: 2px solid var(--ivory);
+      border-left: 2px solid var(--ivory);
+    }
+    .bracketed::after {
+      bottom: -1px; right: -1px;
+      border-bottom: 2px solid var(--ivory);
+      border-right: 2px solid var(--ivory);
+    }
+
+    /* Hero Section */
+    .hero {
+      margin-bottom: 28px;
+    }
+    .hero-frame {
+      overflow: hidden;
+      cursor: zoom-in;
+      background: var(--bg-void);
+    }
+    .hero-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.35s ease;
+    }
+    .hero-frame:hover img { transform: scale(1.012); }
+
+    .hero-body {
+      padding: 22px 22px 20px;
+      border-top: 1px solid var(--border);
+      background: linear-gradient(180deg, #161412 0%, #121110 100%);
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border: 1px solid var(--border-strong);
+      color: var(--ivory);
+      background: var(--bg-elevated);
+    }
+    .badge-terra {
+      color: #F3866B;
+      border-color: var(--terra-border);
+      background: var(--terra-soft);
+    }
+    .badge-cyan {
+      color: #79D0ED;
+      border-color: var(--cyan-border);
+      background: var(--cyan-soft);
+    }
+    .hero h1 {
+      font-size: clamp(24px, 4.6vw, 36px);
+      font-weight: 800;
+      color: var(--ivory-pure);
+      letter-spacing: 0.02em;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+    .hero-lead {
+      font-size: 15.5px;
+      color: var(--text-body);
+      max-width: 82ch;
+    }
+    .hero-lead strong { color: var(--ivory-pure); }
+
+    /* Telemetry Highlights Strip */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .tele-card {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--border-strong);
+      padding: 12px 13px;
+    }
+    .tele-card.t-terra { border-top-color: var(--terra); }
+    .tele-card.t-cyan  { border-top-color: var(--cyan); }
+    .tele-card.t-ivory { border-top-color: var(--ivory); }
+    .tele-card.t-amber { border-top-color: var(--amber); }
+    .tele-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ivory-pure);
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+    .tele-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Table of Contents */
+    .toc-box {
+      padding: 20px 22px;
+      margin-bottom: 36px;
+    }
+    .toc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toc-head h2 {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ivory);
+    }
+    .toc-head span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 10px 12px;
+      text-decoration: none;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    }
+    .toc-item:hover {
+      background: var(--bg-elevated);
+      border-color: var(--ivory);
+      transform: translateY(-1px);
+    }
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--terra);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .toc-text strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ivory);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .toc-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    /* Patch Sections */
+    .patch-section {
+      scroll-margin-top: 66px;
+      margin-bottom: 44px;
+    }
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--bg-main);
+      background: var(--ivory);
+      padding: 4px 8px;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+    .sec-num.accent-terra { background: var(--terra); color: #120B09; }
+    .sec-num.accent-cyan  { background: var(--cyan);  color: #081318; }
+    .sec-header h2 {
+      font-size: clamp(19px, 3.2vw, 25px);
+      font-weight: 800;
+      color: var(--ivory-pure);
+      letter-spacing: 0.015em;
+      line-height: 1.25;
+    }
+
+    .sec-intro {
+      color: var(--text-body);
+      margin-bottom: 18px;
+      font-size: 15.5px;
+    }
+    .sec-intro strong { color: var(--ivory-pure); }
+
+    /* Tactical Bullet Lists */
+    .change-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .change-list li {
+      position: relative;
+      padding: 13px 16px 13px 22px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--border-strong);
+    }
+    .change-list li.hl-terra { border-left-color: var(--terra); }
+    .change-list li.hl-cyan  { border-left-color: var(--cyan); }
+    .change-list li.hl-ivory { border-left-color: var(--ivory); }
+    .change-list li.hl-sage  { border-left-color: var(--sage); }
+    .change-list li.hl-amber { border-left-color: var(--amber); }
+    .change-list li strong {
+      color: var(--ivory-pure);
+      font-weight: 700;
+    }
+    .change-list code, .inline-pill {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ivory);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      padding: 1px 6px;
+      white-space: nowrap;
+    }
+
+    /* Callout Banner */
+    .callout {
+      padding: 15px 18px;
+      margin: 18px 0;
+      background: linear-gradient(90deg, rgba(77, 187, 224, 0.10) 0%, rgba(20, 19, 18, 0.95) 65%);
+      border: 1px solid var(--cyan-border);
+      border-left: 3px solid var(--cyan);
+      color: var(--ivory);
+      font-size: 15px;
+    }
+    .callout strong { color: var(--ivory-pure); }
+
+    /* Screenshot Figures & Galleries */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+    .media-grid.single { grid-template-columns: 1fr; }
+
+    figure.shot {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    figure.shot:hover {
+      border-color: var(--ivory);
+      transform: translateY(-2px);
+    }
+    .shot-media {
+      position: relative;
+      display: block;
+      width: 100%;
+      background: var(--bg-void);
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .shot-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.28s ease;
+    }
+    figure.shot:hover .shot-media img { transform: scale(1.018); }
+    .zoom-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ivory);
+      background: rgba(10, 9, 8, 0.78);
+      border: 1px solid rgba(235, 231, 224, 0.35);
+      padding: 3px 8px;
+      pointer-events: none;
+      letter-spacing: 0.04em;
+    }
+    figure.shot figcaption {
+      padding: 10px 13px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    figure.shot figcaption strong {
+      color: var(--ivory);
+      font-weight: 600;
+    }
+    .shot-stage {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* Interactive ChZO Audio Demo Deck */
+    .audio-deck {
+      padding: 20px;
+      margin: 22px 0 10px;
+    }
+    .audio-deck-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .audio-deck-title h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ivory-pure);
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+    }
+    .audio-deck-title p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-combo {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--ivory);
+      color: #121110;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 13px;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-combo:hover { background: #FFFFFF; }
+    .btn-combo:active { transform: scale(0.98); }
+    .btn-combo.playing {
+      background: var(--terra);
+      color: #120B09;
+    }
+    .vol-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-strong);
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .vol-wrap input[type="range"] {
+      width: 78px;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .audio-group-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin: 14px 0 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .audio-group-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .audio-group-label.first { margin-top: 0; }
+
+    .audio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 10px;
+    }
+    .audio-grid.kills {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .snd-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      padding: 11px 12px;
+      color: var(--ivory);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      overflow: hidden;
+    }
+    .snd-card:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+    .snd-card:active { transform: scale(0.99); }
+    .snd-card.is-playing {
+      background: var(--bg-hover);
+      border-color: var(--snd-accent, var(--cyan));
+      box-shadow: inset 0 0 0 1px var(--snd-accent, var(--cyan));
+    }
+    .snd-play {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--snd-accent, var(--ivory));
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .snd-card:hover .snd-play {
+      border-color: var(--snd-accent, var(--ivory));
+    }
+    .snd-card.is-playing .snd-play {
+      background: var(--snd-accent, var(--cyan));
+      color: #0D0C0B;
+      border-color: var(--snd-accent, var(--cyan));
+    }
+    .snd-play svg { width: 15px; height: 15px; fill: currentColor; }
+
+    .snd-info { flex: 1; min-width: 0; }
+    .snd-row-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+    .snd-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ivory-pure);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .snd-dur {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+    .snd-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .snd-wave {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 18px;
+    }
+    .snd-wave i {
+      display: block;
+      flex: 1;
+      background: #383430;
+      border-radius: 1px;
+      transition: background 0.12s;
+    }
+    .snd-card:hover .snd-wave i { background: #524C45; }
+    .snd-card.is-playing .snd-wave i {
+      background: var(--snd-accent, var(--cyan));
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      margin: 18px 0;
+    }
+    table.rz-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 560px;
+    }
+    table.rz-table thead th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      background: #100F0E;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    table.rz-table tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-body);
+      vertical-align: middle;
+    }
+    table.rz-table tbody tr:last-child td { border-bottom: none; }
+    table.rz-table tbody tr:hover { background: rgba(235, 231, 224, 0.025); }
+    td.col-name { font-weight: 700; color: var(--ivory-pure); white-space: nowrap; }
+    td.col-num  { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+    .delta-cyan {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #79D0ED;
+      background: var(--cyan-soft);
+      padding: 1px 6px;
+      margin-left: 5px;
+    }
+    .delta-terra {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #F3866B;
+      background: var(--terra-soft);
+      padding: 1px 6px;
+      margin-left: 5px;
+    }
+    .delta-sage {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #82DB9F;
+      background: var(--sage-soft);
+      padding: 1px 6px;
+      margin-left: 5px;
+    }
+    .muted-val { color: var(--text-dim); }
+
+    /* Sub-cards Grid (Artifacts / Session Ammo / Fixes) */
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+    .mini-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+    .mini-card h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ivory-pure);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mini-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .mini-card p strong { color: var(--ivory); }
+
+    .ammo-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0 4px;
+    }
+    .ammo-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: center;
+    }
+    .ammo-box .num {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+    .ammo-box .lbl {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      margin-top: 52px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+    .btn-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--ivory);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-top:hover { background: var(--bg-elevated); border-color: var(--ivory); }
+
+    /* 2K Screenshot Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(7, 6, 6, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .lb-bar {
+      width: 100%;
+      max-width: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .lb-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+    .lb-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lb-btn {
+      background: var(--bg-surface);
+      color: var(--ivory);
+      border: 1px solid var(--border-strong);
+      padding: 7px 12px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .lb-btn:hover { background: var(--bg-hover); border-color: var(--ivory); }
+    .lb-stage {
+      position: relative;
+      max-width: 1400px;
+      max-height: calc(100vh - 130px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-stage img {
+      max-width: 100%;
+      max-height: calc(100vh - 130px);
+      width: auto;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.75);
+    }
+    .lb-caption {
+      max-width: 1000px;
+      margin-top: 12px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--ivory);
+      line-height: 1.45;
+    }
+
+    /* Responsive Mobile-First Adjustments (VK in-app browser phones) */
+    @media (max-width: 780px) {
+      .telemetry-grid { grid-template-columns: repeat(2, 1fr); }
+      .toc-grid { grid-template-columns: 1fr; }
+      .media-grid { grid-template-columns: 1fr; }
+      .audio-grid.kills { grid-template-columns: 1fr; }
+      .cards-2, .cards-3 { grid-template-columns: 1fr; }
+      .ammo-strip { grid-template-columns: repeat(2, 1fr); }
+      .hero-body { padding: 16px; }
+      .toc-box, .audio-deck { padding: 15px; }
+      .container { padding: 14px 12px 56px; }
+      .brand-ver { display: none; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>REDZONE</span>
+        <span class="brand-ver">2019.2.3</span>
+      </a>
+      <nav class="nav-pills" aria-label="Разделы патчноута">
+        <a class="nav-pill" href="#weather">Погода и Выброс</a>
+        <a class="nav-pill" href="#audio">3D-звук и ЧЗО</a>
+        <a class="nav-pill" href="#recoil">Оружие и отдача</a>
+        <a class="nav-pill" href="#killtab">Киллтаб</a>
+        <a class="nav-pill" href="#survival">Заражения и арты</a>
+        <a class="nav-pill" href="#combat">Боёвка и сессии</a>
+        <a class="nav-pill" href="#fixes">Чат и исправления</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero bracketed">
+      <div class="hero-frame" data-zoom="assets/img/00_hero_cover_redzone_2019_2_3.png" data-caption="REDZONE 2019.2.3 — Обновление от 28.11.2026">
+        <img src="assets/img/00_hero_cover_redzone_2019_2_3.png" width="1280" height="720" alt="REDZONE 2019.2.3 — Патчноут от 28.11.2026">
+      </div>
+      <div class="hero-body">
+        <div class="hero-meta-row">
+          <span class="badge badge-terra">ОБНОВЛЕНИЕ 2019.2.3</span>
+          <span class="badge">28.11.2026</span>
+          <span class="badge badge-cyan">ПОЛНЫЙ ПАТЧНОУТ</span>
+        </div>
+        <h1>Патчноут REDZONE 2019.2.3</h1>
+        <p class="hero-lead">
+          В обновлении <strong>REDZONE 2019.2.3</strong> полностью переработана погода и Выброс, восстановлено пространственное 3D-звучание, обновлён экран смерти, перебалансирована отдача <strong>всех 117 стволов</strong>, СБ-оружия и CR-380, добавлены 7 новых тактических звуков попаданий и убийств в духе ЧЗО, переведена защита от заражений на уровни 100–400 с ребалансом всех 148 костюмов, улучшена регистрация попаданий и исправлен большой пакет ошибок интерфейса и геймплея.
+        </p>
+
+        <div class="telemetry-grid">
+          <div class="tele-card t-terra">
+            <div class="tele-val">10 стадий</div>
+            <div class="tele-lbl">3D-погода, молнии, капли и 4-фазный Выброс</div>
+          </div>
+          <div class="tele-card t-cyan">
+            <div class="tele-val">3D + 7 ЧЗО</div>
+            <div class="tele-lbl">Пространственный звук, 5 хитов и 2 звука убийства</div>
+          </div>
+          <div class="tele-card t-ivory">
+            <div class="tele-val">117 стволов</div>
+            <div class="tele-lbl">Отдача ~−20% и нарастание −50% по всему арсеналу</div>
+          </div>
+          <div class="tele-card t-amber">
+            <div class="tele-val">148 костюмов</div>
+            <div class="tele-lbl">Уровни заражений 100–400, арты и новый Киллтаб</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLE OF CONTENTS -->
+    <nav class="toc-box bracketed" aria-label="Содержание">
+      <div class="toc-head">
+        <h2>Содержание</h2>
+        <span>7 разделов • 2K-скрины + аудио</span>
+      </div>
+      <div class="toc-grid">
+        <a class="toc-item" href="#weather">
+          <span class="toc-num">01</span>
+          <span class="toc-text">
+            <strong>Объёмная 3D-погода, молнии и Выброс</strong>
+            <span>10-стадийный цикл, стеклянные капли, 3D-тучи и Выброс с Севера</span>
+          </span>
+        </a>
+        <a class="toc-item" href="#audio">
+          <span class="toc-num">02</span>
+          <span class="toc-text">
+            <strong>3D-звук, звуки попаданий и убийств ЧЗО</strong>
+            <span>Пространственный звук, тумблер в настройках и прослушивание всех 7 звуков</span>
+          </span>
+        </a>
+        <a class="toc-item" href="#recoil">
+          <span class="toc-num">03</span>
+          <span class="toc-text">
+            <strong>Ребаланс оружия и отдачи</strong>
+            <span>Все 117 стволов (−20% / −50%), график, таблица, СБ-оружие и CR-380</span>
+          </span>
+        </a>
+        <a class="toc-item" href="#killtab">
+          <span class="toc-num">04</span>
+          <span class="toc-text">
+            <strong>Обновлённый экран смерти (Киллтаб)</strong>
+            <span>Графитово-обсидиановая палитра, 3D-портреты, бусты и построчный лог</span>
+          </span>
+        </a>
+        <a class="toc-item" href="#survival">
+          <span class="toc-num">05</span>
+          <span class="toc-text">
+            <strong>Заражения, броня, артефакты и выживание</strong>
+            <span>Уровни 100–400, 148 костюмов, кровотечение, алкоголь 10 с, редкости артов</span>
+          </span>
+        </a>
+        <a class="toc-item" href="#combat">
+          <span class="toc-num">06</span>
+          <span class="toc-text">
+            <strong>Боевая система, управление, сессии и сеть</strong>
+            <span>UDP+TCP, хит-рег лёжа, Overwatch-сенса, Многогранник и сессионные припасы</span>
+          </span>
+        </a>
+        <a class="toc-item" href="#fixes">
+          <span class="toc-num">07</span>
+          <span class="toc-text">
+            <strong>Чат, режим стримера, квесты и исправления</strong>
+            <span>Фильтр банвордов, фиолетовые межсерверные ЛС, NPC/квесты и фиксы UI</span>
+          </span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- SECTION 01: WEATHER -->
+    <section class="patch-section" id="weather">
+      <div class="sec-header">
+        <span class="sec-num accent-terra">01</span>
+        <h2>Объёмная 3D-погода, молнии и Выброс</h2>
+      </div>
+      <p class="sec-intro">
+        Погодная система переведена на единый <strong>10-стадийный цикл</strong> (ясно, облачно, пасмурно, морось, лёгкий дождь, ливень, гроза, туман, снег, метель) со сферическим 3D-небом, объёмными многослойными 3D-облаками, стелющимся 3D-туманом и плавными атмосферными переходами.
+      </p>
+
+      <ul class="change-list">
+        <li class="hl-cyan">
+          <strong>Реалистичные капли дождя:</strong> на экране появились аккуратные стеклянные капли с оптическим преломлением и плавным стеканием (плотность зависит от силы осадков; в ясную погоду, снег, метель, Выброс и под крышей капли отсутствуют). На оружии от 1-го лица добавлены мелкие дискретные капли влаги с сохранением матового материала.
+        </li>
+        <li class="hl-cyan">
+          <strong>Молнии и грозовые тучи:</strong> переработаны грозовые разряды — тонкие ветвистые электрические нити сверкают как между облаками, так и с ударом в землю (с повторными импульсами), подсвечивая объёмные 3D-тучи изнутри. Исправлено двоение звуков дождя и Выброса.
+        </li>
+        <li class="hl-terra">
+          <strong>Плавный 4-фазный Выброс:</strong> на стадии предупреждения над головой сохраняется текущая погода, пока строго с северного горизонта органически поднимается мрачный грозовой вал с далёкими багровыми зарницами и отблесками зарева.
+        </li>
+        <li class="hl-terra">
+          <strong>Пик Выброса без красной заливки:</strong> небо затягивают тяжёлые пепельные тучи с тлеющими багровыми разломами, парными ветвистыми разрядами молний, волнами плотного 3D-тумана, ветровым пеплом, искрами и нарастающей тряской камеры (в укрытии тряска смягчается). Убраны плоский круг в центре неба и неестественная красная заливка на руках, оружии и траве.
+        </li>
+      </ul>
+
+      <div class="media-grid">
+        <figure class="shot">
+          <div class="shot-media" data-zoom="assets/img/01_downpour_droplets.webp" data-caption="Ливень: реалистичные стеклянные капли с преломлением на экране и мелкие капли влаги на оружии">
+            <img src="assets/img/01_downpour_droplets.webp" loading="lazy" width="2560" height="1351" alt="Ливень: стеклянные капли дождя на экране и микрокапли влаги на оружии">
+            <span class="zoom-tag">2K ⤢</span>
+          </div>
+          <figcaption>
+            <span><strong>Ливень:</strong> стеклянные капли на экране и микрокапли на оружии</span>
+            <span class="shot-stage">Дождь</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="shot-media" data-zoom="assets/img/02_thunderstorm_lightning.webp" data-caption="Гроза: тонкие ветвистые молнии и подсветка объёмных 3D-облаков изнутри">
+            <img src="assets/img/02_thunderstorm_lightning.webp" loading="lazy" width="2560" height="1351" alt="Гроза: ветвистые молнии и подсветка объёмных грозовых облаков изнутри">
+            <span class="zoom-tag">2K ⤢</span>
+          </div>
+          <figcaption>
+            <span><strong>Гроза:</strong> ветвистые молнии и подсветка 3D-туч изнутри</span>
+            <span class="shot-stage">Гроза</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="shot-media" data-zoom="assets/img/03_emission_approaching.webp" data-caption="Выброс — фаза предупреждения: органический штормовой вал за северным горизонтом под ясным небом">
+            <img src="assets/img/03_emission_approaching.webp" loading="lazy" width="2560" height="1351" alt="Выброс в фазе предупреждения: надвигающийся вал строго с северного горизонта">
+            <span class="zoom-tag">2K ⤢</span>
+          </div>
+          <figcaption>
+            <span><strong>Выброс (фаза 1):</strong> надвижение вала строго с Севера</span>
+            <span class="shot-stage">Предупр.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="shot-media" data-zoom="assets/img/03b_emission_buildup.webp" data-caption="Выброс — фаза нарастания: штормовой фронт накатывает на небо с багровыми разломами">
+            <img src="assets/img/03b_emission_buildup.webp" loading="lazy" width="2560" height="1351" alt="Выброс в фазе нарастания: штормовые тучи затягивают небо">
+            <span class="zoom-tag">2K ⤢</span>
+          </div>
+          <figcaption>
+            <span><strong>Выброс (фаза 2):</strong> штормовой фронт затягивает небо</span>
+            <span class="shot-stage">Нарастание</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="shot-media" data-zoom="assets/img/04_emission_peak.webp" data-caption="Выброс — пик: объёмные пепельные тучи, парные багровые молнии и чистое освещение оружия">
+            <img src="assets/img/04_emission_peak.webp" loading="lazy" width="2560" height="1351" alt="Пик Выброса: багровые молнии и объёмные пепельные тучи без красной заливки на оружии">
+            <span class="zoom-tag">2K ⤢</span>
+          </div>
+          <figcaption>
+            <span><strong>Выброс (пик):</strong> парные багровые молнии без красной заливки</span>
+            <span class="shot-stage">Пик</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="shot-media" data-zoom="assets/img/04b_blizzard_snow.webp" data-caption="Метель: объёмная облачность, зимний туман и снегопад (без капель дождя на экране)">
+            <img src="assets/img/04b_blizzard_snow.webp" loading="lazy" width="2560" height="1351" alt="Метель: объёмная облачность и снегопад без капель на экране">
+            <span class="zoom-tag">2K ⤢</span>
+          </div>
+          <figcaption>
+            <span><strong>Метель:</strong> зимний 3D-туман и снег (0 капель на экране)</span>
+            <span class="shot-stage">Зима</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION 02: 3D AUDIO & CHZO HITSOUNDS -->
+    <section class="patch-section" id="audio">
+      <div class="sec-header">
+        <span class="sec-num accent-cyan">02</span>
+        <h2>3D-звук, звуки попаданий и убийств ЧЗО</h2>
+      </div>
+
+      <ul class="change-list">
+        <li class="hl-cyan">
+          <strong>Восстановлено пространственное 3D-звучание:</strong> исправлена проблема, из-за которой мировые звуки воспроизводились без направления и затухания. Теперь выстрелы, шаги, аномалии, мутанты, рации и разрушение блоков точно позиционируются вокруг игрока и естественно затухают с дистанцией.
+        </li>
+        <li class="hl-ivory">
+          <strong>Новые звуки попаданий в стиле ЧЗО:</strong> заменены все 5 звуков попаданий (тело, голова, срабатывание «Многогранника», неуязвимая цель, союзник) на приземлённое тактическое звучание без «аркадных» звонов, с защитой от наложения при стрельбе дробью и очередями.
+        </li>
+        <li class="hl-terra">
+          <strong>Звуки подтверждения убийства:</strong> добавлены отдельные звуки ликвидации цели в тело и в голову (срабатывают по игрокам, NPC и мутантам и корректно заменяют звук обычного попадания на смертельном выстреле).
+        </li>
+        <li class="hl-sage">
+          <strong>Тумблер в настройках:</strong> в разделе <strong>«Настройки → Звук»</strong> добавлен переключатель <strong>«Звуки попаданий»</strong> (по умолчанию включён).
+        </li>
+      </ul>
+
+      <!-- Interactive Audio Demo Deck -->
+      <div class="audio-deck bracketed" id="audio-demo">
+        <div class="audio-deck-top">
+          <div class="audio-deck-title">
+            <h3>Прослушивание всех 7 новых звуков ЧЗО</h3>
+            <p>Нажмите на любую карточку для мгновенного воспроизведения (нативный PCM-звук, работает в мобильном браузере ВК)</p>
+          </div>
+          <div class="audio-controls">
+            <button type="button" class="btn-combo" id="btnCombo">
+              <span aria-hidden="true">▶</span> Боевая серия (2 хита → килл в голову)
+            </button>
+            <label class="vol-wrap" for="volSlider">
+              <span>ГРОМК.</span>
+              <input id="volSlider" type="range" min="10" max="100" value="85" aria-label="Громкость предпрослушивания">
+              <span id="volVal">85%</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="audio-group-label first">Звуки попаданий — 5 вариантов</div>
+        <div class="audio-grid" id="hitGrid"></div>
+
+        <div class="audio-group-label">Подтверждение убийства — 2 варианта (игроки, NPC, мутанты)</div>
+        <div class="audio-grid kills" id="killGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: WEAPON RECOIL & REBALANCE -->
+    <section class="patch-section" id="recoil">
+      <div class="sec-header">
+        <span class="sec-num accent-cyan">03</span>
+        <h2>Ребаланс оружия и отдачи</h2>
+      </div>
+
+      <div class="callout">
+        <strong>Обновлены все 117 играбельных стволов игры (100% огнестрельного арсенала). Ниже — ключевые примеры:</strong>
+      </div>
+
+      <ul class="change-list">
+        <li class="hl-cyan">
+          <strong>Базовая отдача (~−20%):</strong> вертикальная и горизонтальная отдача снижены в среднем на <strong>~20%</strong> (до <strong>−25%</strong> на тяжёлых образцах под 7.62 и пулемётах, <strong>−15–18%</strong> на наиболее стабильных ПП и снайперских винтовках) с сохранением иерархии классов и полной ценности обвесов.
+        </li>
+        <li class="hl-terra">
+          <strong>Нарастание отдачи (−50%):</strong> нарастание отдачи за выстрел снижено ровно вдвое на всём оружии, где оно присутствует. В карточку характеристик оружия добавлена строка <strong>«Нарастание отдачи»</strong> с поддержкой сравнения.
+        </li>
+        <li class="hl-amber">
+          <strong>Ребаланс СБ-оружия (включая СБ FN FAL):</strong> убран устаревший штраф отдачи (+5%) и разброса (+10%) у штурмовых СБ-вариантов; вся СБ-линейка перенастроена и уверенно превосходит базовые образцы.
+        </li>
+        <li class="hl-ivory">
+          <strong>Ребаланс CR-380:</strong> настроена связка пулевого и электрошокового урона — выстрел в голову пробивает боевые костюмы до ~440 приведённого ХП, а комбинированная броня с высокой электрозащитой переживает первый выстрел и падает со второго.
+        </li>
+      </ul>
+
+      <div class="media-grid single">
+        <figure class="shot">
+          <div class="shot-media" data-zoom="assets/img/05_chart_recoil_rebalance.png" data-caption="График ребаланса отдачи REDZONE 2019.2.3: сравнение базовой отдачи и нарастания до и после обновления по ключевым стволам (обновлены все 117 стволов)">
+            <img src="assets/img/05_chart_recoil_rebalance.png" loading="lazy" width="1280" height="680" alt="График ребаланса отдачи REDZONE 2019.2.3 по 117 стволам">
+            <span class="zoom-tag">График ⤢</span>
+          </div>
+          <figcaption>
+            <span><strong>Сравнение базовой отдачи и нарастания</strong> до и после обновления (ключевые примеры из 117 стволов)</span>
+            <span class="shot-stage">117 стволов</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="table-wrap">
+        <table class="rz-table">
+          <thead>
+            <tr>
+              <th>Оружие</th>
+              <th>Верт. отдача</th>
+              <th>Гориз. отдача</th>
+              <th>Нарастание / выстрел</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-name">ПКП «Печенег»</td>
+              <td class="col-num"><span class="muted-val">0.80°</span> → 0.60° <span class="delta-cyan">−25%</span></td>
+              <td class="col-num"><span class="muted-val">0.60°</span> → 0.45° <span class="delta-cyan">−25%</span></td>
+              <td class="col-num"><span class="muted-val">+5%</span> → +2.5% <span class="delta-terra">−50%</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">АКМ</td>
+              <td class="col-num"><span class="muted-val">0.80°</span> → 0.60° <span class="delta-cyan">−25%</span></td>
+              <td class="col-num"><span class="muted-val">0.50°</span> → 0.38° <span class="delta-cyan">−24%</span></td>
+              <td class="col-num"><span class="muted-val">+10%</span> → +5% <span class="delta-terra">−50%</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">АКС-74</td>
+              <td class="col-num"><span class="muted-val">0.70°</span> → 0.54° <span class="delta-cyan">−23%</span></td>
+              <td class="col-num"><span class="muted-val">0.45°</span> → 0.35° <span class="delta-cyan">−22%</span></td>
+              <td class="col-num"><span class="muted-val">+10%</span> → +5% <span class="delta-terra">−50%</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">FN FAL</td>
+              <td class="col-num"><span class="muted-val">0.60°</span> → 0.46° <span class="delta-cyan">−23%</span></td>
+              <td class="col-num"><span class="muted-val">0.40°</span> → 0.30° <span class="delta-cyan">−25%</span></td>
+              <td class="col-num"><span class="muted-val">+10%</span> → +5% <span class="delta-terra">−50%</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">M4A1</td>
+              <td class="col-num"><span class="muted-val">0.45°</span> → 0.36° <span class="delta-cyan">−20%</span></td>
+              <td class="col-num"><span class="muted-val">0.25°</span> → 0.20° <span class="delta-cyan">−20%</span></td>
+              <td class="col-num"><span class="muted-val">+10%</span> → +5% <span class="delta-terra">−50%</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">АЕК-971</td>
+              <td class="col-num"><span class="muted-val">0.45°</span> → 0.36° <span class="delta-cyan">−20%</span></td>
+              <td class="col-num"><span class="muted-val">0.20°</span> → 0.16° <span class="delta-cyan">−20%</span></td>
+              <td class="col-num"><span class="muted-val">+7%</span> → +3.5% <span class="delta-terra">−50%</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">HK MP5</td>
+              <td class="col-num"><span class="muted-val">0.30°</span> → 0.24° <span class="delta-cyan">−20%</span></td>
+              <td class="col-num"><span class="muted-val">0.25°</span> → 0.20° <span class="delta-cyan">−20%</span></td>
+              <td class="col-num"><span class="muted-val">+20%</span> → +10% <span class="delta-terra">−50%</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">АС «Вал»</td>
+              <td class="col-num"><span class="muted-val">0.25°</span> → 0.21° <span class="delta-cyan">−16%</span></td>
+              <td class="col-num"><span class="muted-val">0.25°</span> → 0.21° <span class="delta-cyan">−16%</span></td>
+              <td class="col-num"><span class="muted-val">+10%</span> → +5% <span class="delta-terra">−50%</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">FN F2000</td>
+              <td class="col-num"><span class="muted-val">0.25°</span> → 0.21° <span class="delta-cyan">−16%</span></td>
+              <td class="col-num"><span class="muted-val">0.10°</span> → 0.08° <span class="delta-cyan">−20%</span></td>
+              <td class="col-num"><span class="muted-val">+10%</span> → +5% <span class="delta-terra">−50%</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">ВСС «Винторез»</td>
+              <td class="col-num"><span class="muted-val">0.20°</span> → 0.17° <span class="delta-cyan">−15%</span></td>
+              <td class="col-num"><span class="muted-val">0.15°</span> → 0.13° <span class="delta-cyan">−13%</span></td>
+              <td class="col-num"><span class="muted-val">+12%</span> → +6% <span class="delta-terra">−50%</span></td>
+            </tr>
+            <tr>
+              <td class="col-name">СВД</td>
+              <td class="col-num"><span class="muted-val">2.20°</span> → 1.76° <span class="delta-cyan">−20%</span></td>
+              <td class="col-num"><span class="muted-val">0.50°</span> → 0.40° <span class="delta-cyan">−20%</span></td>
+              <td class="col-num muted-val">—</td>
+            </tr>
+            <tr>
+              <td class="col-name">Сайга-12К</td>
+              <td class="col-num"><span class="muted-val">3.00°</span> → 2.40° <span class="delta-cyan">−20%</span></td>
+              <td class="col-num"><span class="muted-val">2.00°</span> → 1.60° <span class="delta-cyan">−20%</span></td>
+              <td class="col-num muted-val">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 04: KILLTAB -->
+    <section class="patch-section" id="killtab">
+      <div class="sec-header">
+        <span class="sec-num">04</span>
+        <h2>Обновлённый экран смерти (Киллтаб)</h2>
+      </div>
+      <p class="sec-intro">
+        Экран смерти полностью переработан в двухэкранном формате (<strong>«Обзор» ↔ «Детали боя»</strong>) в фирменной графитово-обсидиановой палитре с контрастными светлыми элементами управления, тактическими шрифтами в духе ЧЗО и структурированными блоками.
+      </p>
+
+      <ul class="change-list">
+        <li class="hl-ivory">
+          <strong>Живые 3D-портреты и активные бусты:</strong> отображаются живой 3D-портрет убийцы и содействовавших участников (игрока в его броне и с оружием с красками/модулями, NPC со снаряжением или мутанта — без старых предметов-лута и заглушек), активные бусты с таймерами, снятое здоровье (сдержанный сине-серый цвет) и цветные карточки <strong>«Ваш урон»</strong> / <strong>«Его урон»</strong>.
+        </li>
+        <li class="hl-cyan">
+          <strong>Детали боя и 3D-осмотр снаряжения:</strong> компактный блок <strong>«Снаряжение»</strong> вынесен наверх (с полной карточкой характеристик при наведении и 3D-осмотром по клику), а ниже расположены сводка и подробная построчная таблица каждого попадания по вам и ваших попаданий (время, патрон, зона поражения, урон, отметка смертельного выстрела).
+        </li>
+        <li class="hl-terra">
+          <strong>Все режимы и исправления стабильности:</strong> в сессионных боях работает <strong>20-секундный таймер</strong> с переходом к выбору точки спавна, в дуэлях экран автоматически закрывается при возрождении в новом раунде. Исправлено отображение технических ключей вместо русских названий предметов и убран критический вылет клиента при нажатии <code>ESC</code> во время перехода с экрана смерти в Главное меню.
+        </li>
+      </ul>
+
+      <div class="media-grid">
+        <figure class="shot">
+          <div class="shot-media" data-zoom="assets/img/06_killtab_overview_player.webp" data-caption="Экран смерти — вкладка «Обзор» (игрок-убийца): живой 3D-портрет, активные бусты, участники и цветные карточки урона">
+            <img src="assets/img/06_killtab_overview_player.webp" loading="lazy" width="2560" height="1351" alt="Экран смерти REDZONE — вкладка Обзор, гибель от игрока">
+            <span class="zoom-tag">2K ⤢</span>
+          </div>
+          <figcaption>
+            <span><strong>Вкладка «Обзор»:</strong> 3D-портрет игрока, бусты и сводка</span>
+            <span class="shot-stage">Игрок</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="shot-media" data-zoom="assets/img/07_killtab_details_player.webp" data-caption="Экран смерти — вкладка «Детали боя»: компактное снаряжение сверху и построчные таблицы попаданий снизу">
+            <img src="assets/img/07_killtab_details_player.webp" loading="lazy" width="2560" height="1351" alt="Экран смерти REDZONE — вкладка Детали боя со снаряжением и логом попаданий">
+            <span class="zoom-tag">2K ⤢</span>
+          </div>
+          <figcaption>
+            <span><strong>Вкладка «Детали боя»:</strong> снаряжение сверху и лог выстрелов</span>
+            <span class="shot-stage">Детали</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="shot-media" data-zoom="assets/img/08_killtab_overview_npc.webp" data-caption="Экран смерти — гибель от NPC: 3D-модель, экипировка и участники боя">
+            <img src="assets/img/08_killtab_overview_npc.webp" loading="lazy" width="2560" height="1351" alt="Экран смерти REDZONE — отображение гибели от NPC">
+            <span class="zoom-tag">2K ⤢</span>
+          </div>
+          <figcaption>
+            <span><strong>Гибель от NPC:</strong> 3D-портрет и снаряжение бойца</span>
+            <span class="shot-stage">NPC</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="shot-media" data-zoom="assets/img/09_killtab_overview_mutant.webp" data-caption="Экран смерти — гибель от мутанта: чистая 3D-модель мутанта без лишних строк">
+            <img src="assets/img/09_killtab_overview_mutant.webp" loading="lazy" width="2560" height="1351" alt="Экран смерти REDZONE — отображение гибели от мутанта">
+            <span class="zoom-tag">2K ⤢</span>
+          </div>
+          <figcaption>
+            <span><strong>Гибель от мутанта:</strong> чистая 3D-модель и статистика</span>
+            <span class="shot-stage">Мутант</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION 05: HAZARDS, ARMOR, ARTIFACTS & SURVIVAL -->
+    <section class="patch-section" id="survival">
+      <div class="sec-header">
+        <span class="sec-num accent-terra">05</span>
+        <h2>Заражения, ребаланс брони, артефакты и выживание</h2>
+      </div>
+
+      <ul class="change-list">
+        <li class="hl-amber">
+          <strong>Защита от заражений по уровням (<code>100 / 200 / 300 / 400</code>):</strong> убраны проценты защиты от заражений — теперь защита рассчитывается и отображается по плоской шкале уровней 1–4 с частичным замедлением накопления (например, <code>250</code> защиты ощутимо снижает скорость набора 3-го уровня заражения по сравнению с <code>200</code>).
+        </li>
+        <li class="hl-amber">
+          <strong>Ребаланс всех 148 бронекостюмов:</strong> пересчитана защита от заражений по всей линейке брони с чётким разграничением ролей боевых, комбинированных и научных костюмов.
+        </li>
+        <li class="hl-ivory">
+          <strong>Анимированный HUD заражений и карточка персонажа:</strong> обновлён интерфейс всех 4 типов заражений (цвет и пульсация усиливаются с уровнем опасности); блок <strong>«Заражения»</strong> поднят выше в панели характеристик инвентаря.
+        </li>
+        <li class="hl-terra">
+          <strong>Кровотечение и медицина:</strong> кровотечение убрано из полос «Заражений» (остаётся красная виньетка и срез лечения), наносит <strong>2–3 HP/с</strong>, останавливается бинтом за <strong>~0.5 с</strong> или аптечками за <strong>~6.5 с</strong>. Добавлен кулдаун (<strong>~3.5 с</strong>) на крики боли от тикающих заражений и кровотечения (пули, взрывы и падения по-прежнему звучат мгновенно).
+        </li>
+        <li class="hl-cyan">
+          <strong>Алкогольные бусты:</strong> длительность опьянения от всех видов водки (обычной, «Морозной», «Кривой Коготь») и спирта (обычного и технического) приведена к <strong>10 секундам</strong>.
+        </li>
+        <li class="hl-sage">
+          <strong>Аномалия «Застой»:</strong> исправлена ошибка, из-за которой в Застоях продолжали появляться артефакты «Батута».
+        </li>
+      </ul>
+
+      <div class="cards-3">
+        <div class="mini-card">
+          <h3>«Многогранник» <span class="delta-terra">Дебафф ↑</span></h3>
+          <p>Усилен дебафф артефакта для баланса контр-сборок и контейнеров.</p>
+        </div>
+        <div class="mini-card">
+          <h3>«Спираль» <span class="delta-sage">+5..+20%</span></h3>
+          <p>Добавлена <strong>эффективность лечения</strong> от <strong>+5%</strong> до <strong>+20%</strong>.</p>
+        </div>
+        <div class="mini-card">
+          <h3>«Солнце» <span class="delta-sage">Бафф</span></h3>
+          <p>Добавлены <strong>регенерация</strong> и <strong>защита от кровотечения</strong>.</p>
+        </div>
+        <div class="mini-card">
+          <h3>«Призма» <span class="delta-cyan">Ребаланс</span></h3>
+          <p>Добавлено <strong>восстановление выносливости</strong>, повышена <strong>пулестойкость</strong> и добавлен штраф к защите от кровотечения.</p>
+        </div>
+        <div class="mini-card">
+          <h3>«Осколок» <span class="delta-terra">Кап 4.0</span></h3>
+          <p>Максимальная регенерация ограничена до <strong>4.0</strong> на Исключительном качестве.</p>
+        </div>
+        <div class="mini-card">
+          <h3>«Атом» <span class="delta-cyan">Топ контр-арт</span></h3>
+          <p>Усилен как сильнейший универсальный контр-артефакт сразу по всем 4 типам заражений.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="rz-table">
+          <thead>
+            <tr>
+              <th>Редкость при изучении артефакта</th>
+              <th>Было</th>
+              <th>Стало (2019.2.3)</th>
+              <th>Примечание</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-name">Обычный</td>
+              <td class="col-num muted-val">65.850%</td>
+              <td class="col-num">61.125%</td>
+              <td>Сбалансирован под рост шансов выше</td>
+            </tr>
+            <tr>
+              <td class="col-name">Необычный</td>
+              <td class="col-num muted-val">20.000%</td>
+              <td class="col-num">22.000% <span class="delta-sage">+2.0%</span></td>
+              <td>Выше шанс выпадения</td>
+            </tr>
+            <tr>
+              <td class="col-name">Особый</td>
+              <td class="col-num muted-val">10.000%</td>
+              <td class="col-num">11.500% <span class="delta-sage">+1.5%</span></td>
+              <td>Выше шанс выпадения</td>
+            </tr>
+            <tr>
+              <td class="col-name">Редкий</td>
+              <td class="col-num muted-val">2.500%</td>
+              <td class="col-num">3.750% <span class="delta-cyan">×1.5</span></td>
+              <td>Суммарно «Редкий и выше» — <strong>5.375%</strong></td>
+            </tr>
+            <tr>
+              <td class="col-name">Исключительный</td>
+              <td class="col-num muted-val">1.000%</td>
+              <td class="col-num">1.000%</td>
+              <td>Без изменений</td>
+            </tr>
+            <tr>
+              <td class="col-name">Легендарный</td>
+              <td class="col-num muted-val">0.625%</td>
+              <td class="col-num">0.625%</td>
+              <td>Без изменений</td>
+            </tr>
+            <tr>
+              <td class="col-name">Уникальный</td>
+              <td class="col-num muted-val">0.025%</td>
+              <td class="col-num">0% <span class="delta-terra">Убран</span></td>
+              <td>Убран из случайной рулетки изучения</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 06: COMBAT, CONTROLS, SESSIONS & NETWORK -->
+    <section class="patch-section" id="combat">
+      <div class="sec-header">
+        <span class="sec-num accent-cyan">06</span>
+        <h2>Боевая система, управление, сессии и сетевой транспорт</h2>
+      </div>
+
+      <ul class="change-list">
+        <li class="hl-cyan">
+          <strong>Гибридный UDP + TCP транспорт:</strong> в разделе <strong>«Настройки → Производительность → Продвинутое»</strong> добавлен переключатель <strong>«UDP-транспорт»</strong> (включён по умолчанию, работает на лету) — частые пакеты движения и позиций идут без очередей TCP, с автоматическим тихим откатом на TCP при сетевых ограничениях.
+        </li>
+        <li class="hl-cyan">
+          <strong>Регистрация попаданий и стрельба лёжа:</strong> улучшен хит-рег, исправлены откаты патронов и пропуски выстрелов в положении лёжа (в том числе на винтовках).
+        </li>
+        <li class="hl-cyan">
+          <strong>Снижение сетевого рассинхрона:</strong> улучшена синхронизация координат игроков, трупов и выпавших на землю предметов; проверка подбора дропа учитывает сетевую задержку.
+        </li>
+        <li class="hl-ivory">
+          <strong>Чувствительность как в Overwatch и отключение ускорения мыши:</strong> добавлена линейная шкала чувствительности (<code>0.01–100.00</code>) с точным числовым вводом для общей сенсы и отдельно для кратностей прицелов (<code>1×</code>, <code>2×–4×</code>, <code>6×+</code>), а также аппаратный режим без ускорения мыши (<code>Raw Input</code>).
+        </li>
+        <li class="hl-ivory">
+          <strong>Минималистичные хитмаркеры, «Многогранник» и всплывающий урон:</strong> срабатывание «Многогранника» сопровождается синим крестиком у стрелка, компактным синим дымком в точке попадания, мягкой синей дымкой по краям экрана у цели и пространственным 3D-звуком; попадания по союзникам и неуязвимым целям отмечены аккуратными мини-крестиками. Отлетающий урон теперь стакается сверху (сумма), а новые попадания каскадом выходят снизу без наложения.
+        </li>
+        <li class="hl-terra">
+          <strong>Отключившийся в бою игрок:</strong> остаётся в сидячей позе с точным хитбоксом 1:1, убрана неуязвимость, возвращены серверная гравитация, урон от падения/пуль и корректное взаимодействие с «Воронкой» и «Каруселью»; надпись <code>[Отключился]</code> над головой убрана.
+        </li>
+        <li class="hl-ivory">
+          <strong>Поза персонажа и Главное меню:</strong> естественный диагональный хват оружия с отображением красок и модулей в Главном меню и на экране смерти; в Главном меню исправлено слежение головы за курсором (без инверсии), восстановлены фон и эмблемы группировок.
+        </li>
+      </ul>
+
+      <div class="mini-card bracketed" style="margin-top: 16px;">
+        <h3>Переработка сессионных боёв и синхронизации с открытым миром</h3>
+        <p style="margin-bottom: 10px;">
+          Исправлен «пустой первый вход» (пропадавшие до перезахода модули, краски, время игры и статы) и рассинхрон сборок/эффектов при переходах <strong>«Открытый мир ↔ Сессия ↔ Дуэль»</strong>. Сессионные припасы больше не персональные, защищены от переноса на личный склад и выноса из сессии; исправлены двойные списания и откаты покупок в сессионном магазине. При регистрации нового аккаунта персонаж не создаётся автоматически, а при создании бойца начисляется стартовый тестовый баланс всех валют (<code>1 000 000 000</code>).
+        </p>
+        <div class="ammo-strip">
+          <div class="ammo-box">
+            <div class="num">300</div>
+            <div class="lbl">Штурмовые винтовки</div>
+          </div>
+          <div class="ammo-box">
+            <div class="num">120</div>
+            <div class="lbl">Вторичное оружие</div>
+          </div>
+          <div class="ammo-box">
+            <div class="num">120</div>
+            <div class="lbl">DMR</div>
+          </div>
+          <div class="ammo-box">
+            <div class="num">90</div>
+            <div class="lbl">Снайперские винтовки</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: CHAT, STREAMER MODE, QUESTS & FIXES -->
+    <section class="patch-section" id="fixes">
+      <div class="sec-header">
+        <span class="sec-num">07</span>
+        <h2>Чат, режим стримера, квесты и исправления ошибок</h2>
+      </div>
+
+      <div class="cards-2">
+        <div class="mini-card">
+          <h3>Фильтр банвордов в «Режиме стримера»</h3>
+          <p>Автоматическая цензура RU/EN банвордов (с защитой от подмен букв, повторов и разделителей, белым списком обычных слов и поддержкой пользовательского списка) в чате, ЛС, почте ПДА, уведомлениях, профилях и табличках.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Чат с [Группировкой] и межсерверные ЛС</h3>
+          <p>Перед ником отображается <strong>[Группировка]</strong> с динамическими цветами союзников (зелёный), врагов (красный) и враждующих кланов одной фракции. Добавлены межсерверные ЛС (<code>/w</code>, <code>/msg</code>, <code>/pm</code>, <code>/tell</code>, <code>/r</code>) с сохранением классического фиолетового вида.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Обновлённая система NPC и квестов</h3>
+          <p>Поддержка повторяемых квестов (8 режимов повтора и 10 контекстных реплик), расписания по игровому и реальному времени, меток задач в ПДА/карте/HUD, синхронизации группировок и всех 13 видов мутантов, автодоставки наград на почту при заполненном инвентаре и открытия всех игровых сервисных окон через NPC.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Лаунчер RedZoneLauncher 1.0.42.0 <span class="delta-cyan">HDD Fix</span></h3>
+          <p>Устранено зависание на экране <strong>«Запускается REDZONE»</strong> (в том числе на HDD), ускорена повторная проверка файлов игры с отображением живого прогресса запуска, а окно доступного обновления клиента или лаунчера теперь появляется <strong>сразу после входа</strong>.</p>
+        </div>
+      </div>
+
+      <ul class="change-list">
+        <li class="hl-sage"><strong>Настройки → Звук:</strong> исправлено наложение блока проверки микрофона на кнопку <strong>«Применить»</strong>.</li>
+        <li class="hl-sage"><strong>Личный склад:</strong> исправлено перекрытие подсказки <strong>«Совет»</strong> и ховер-карточек предметов строкой <strong>«Поиск»</strong>.</li>
+        <li class="hl-sage"><strong>Аукцион, почта ПДА и редкость:</strong> обновлены карточки предметов на Аукционе и в почте ПДА, исправлено расхождение цвета редкости между слотом инвентаря и карточкой предмета.</li>
+        <li class="hl-sage"><strong>Скупщик:</strong> исправлены сырой тег иконки валюты в цене и лишние вкладки личного склада при продаже артефактов.</li>
+        <li class="hl-sage"><strong>Рулетка кейсов:</strong> исправлены тусклый предпросмотр и артефакт в левом верхнем углу экрана.</li>
+        <li class="hl-sage"><strong>Миникарта:</strong> убран серый квадрат в дуэлях и незамапленных зонах (заменён на тёмную тактическую сетку радара).</li>
+        <li class="hl-sage"><strong>Стабильность сервера:</strong> исправлен редкий серверный сбой при переходе игроков в сессионные бои и дуэли.</li>
+      </ul>
+    </section>
+
+    <footer class="site-footer">
+      <div><strong>REDZONE</strong> — Патчноут обновления 2019.2.3 • 28.11.2026</div>
+      <a class="btn-top" href="#top">↑ К началу страницы</a>
+    </footer>
+  </main>
+
+  <!-- FULLSCREEN 2K LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр скриншота">
+    <div class="lb-bar">
+      <div class="lb-counter" id="lbCounter">1 / 1</div>
+      <div class="lb-actions">
+        <button type="button" class="lb-btn" id="lbPrev" aria-label="Предыдущий">←</button>
+        <button type="button" class="lb-btn" id="lbNext" aria-label="Следующий">→</button>
+        <button type="button" class="lb-btn" id="lbClose" aria-label="Закрыть">✕ ESC</button>
+      </div>
+    </div>
+    <div class="lb-stage">
+      <img id="lbImg" src="" alt="">
+    </div>
+    <div class="lb-caption" id="lbCaption"></div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ===== 1. INTERACTIVE CHZO AUDIO DEMO DECK (7 WAV FILES) ===== */
+    var SOUNDS = [
+      {
+        id: 'body', group: 'hit',
+        name: 'Попадание в тело',
+        desc: 'Плотный сухой баллистический удар по броне/цели',
+        ms: 82, accent: '#EBE7E0',
+        bars: [94,100,84,76,55,52,62,50,38,42,31,22,16,19,13,10,10,10,10,10,10,10,10,10]
+      },
+      {
+        id: 'head', group: 'hit',
+        name: 'Попадание в голову',
+        desc: 'Хлёсткий удар в шлем с коротким жёстким акцентом',
+        ms: 130, accent: '#E06244',
+        bars: [100,93,87,80,74,69,70,60,59,35,34,25,19,15,10,10,10,10,10,10,10,10,10,10]
+      },
+      {
+        id: 'polyhedron', group: 'hit',
+        name: 'Срабатывание «Многогранника»',
+        desc: 'Кристаллический приглушённый резонанс поглощения урона',
+        ms: 184, accent: '#4DBBE0',
+        bars: [78,100,91,87,99,96,94,81,56,75,78,68,51,67,48,40,29,28,16,11,10,10,10,10]
+      },
+      {
+        id: 'invuln', group: 'hit',
+        name: 'Неуязвимая цель',
+        desc: 'Короткий глухой рикошет без пробития',
+        ms: 94, accent: '#D9A14A',
+        bars: [88,95,100,74,92,87,73,58,39,52,36,24,35,14,12,10,10,10,10,10,10,10,10,10]
+      },
+      {
+        id: 'ally', group: 'hit',
+        name: 'Попадание по союзнику',
+        desc: 'Мягкий предупреждающий тактический щелчок «свой»',
+        ms: 72, accent: '#58B87E',
+        bars: [10,19,47,83,79,100,67,38,43,66,71,44,38,26,20,18,11,10,10,10,10,10,10,10]
+      },
+      {
+        id: 'kill_body', group: 'kill',
+        name: 'Убийство в тело',
+        desc: 'Весомое решающее подтверждение ликвидации (игрок / NPC / мутант)',
+        ms: 192, accent: '#E06244',
+        bars: [100,95,70,88,97,78,80,71,69,42,59,33,37,30,24,17,16,11,11,10,10,10,10,10]
+      },
+      {
+        id: 'kill_head', group: 'kill',
+        name: 'Убийство в голову',
+        desc: 'Жёсткий финальный хэдшот-килл — заменяет обычный звук попадания',
+        ms: 230, accent: '#FF6B4A',
+        bars: [100,88,86,96,95,79,55,58,58,50,39,29,29,21,18,13,10,10,10,10,10,10,10,10]
+      }
+    ];
+
+    var hitGrid  = document.getElementById('hitGrid');
+    var killGrid = document.getElementById('killGrid');
+    var volSlider = document.getElementById('volSlider');
+    var volVal    = document.getElementById('volVal');
+    var btnCombo  = document.getElementById('btnCombo');
+    var volume = 0.85;
+    var cardsById = {};
+    var timersById = {};
+    var audioPool = {};
+
+    function getVolume() { return volume; }
+
+    volSlider.addEventListener('input', function () {
+      var v = parseInt(volSlider.value, 10) || 85;
+      volume = Math.max(0.1, Math.min(1, v / 100));
+      volVal.textContent = v + '%';
+    });
+
+    function playSound(id) {
+      var meta = SOUNDS.find(function (s) { return s.id === id; });
+      if (!meta) return;
+      var src = 'assets/audio/' + id + '.wav';
+      var a = audioPool[id];
+      if (!a) {
+        a = new Audio(src);
+        a.preload = 'auto';
+        audioPool[id] = a;
+      }
+      try {
+        a.pause();
+        a.currentTime = 0;
+        a.volume = getVolume();
+        var p = a.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () {
+            var fresh = new Audio(src);
+            fresh.volume = getVolume();
+            fresh.play().catch(function () {});
+          });
+        }
+      } catch (e) {
+        var fb = new Audio(src);
+        fb.volume = getVolume();
+        fb.play().catch(function () {});
+      }
+
+      var card = cardsById[id];
+      if (card) {
+        card.classList.remove('is-playing');
+        void card.offsetWidth;
+        card.classList.add('is-playing');
+        clearTimeout(timersById[id]);
+        timersById[id] = setTimeout(function () {
+          card.classList.remove('is-playing');
+        }, Math.max(260, meta.ms + 110));
+      }
+    }
+
+    SOUNDS.forEach(function (s) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'snd-card';
+      btn.style.setProperty('--snd-accent', s.accent);
+      btn.setAttribute('aria-label', 'Прослушать: ' + s.name);
+
+      var barsHtml = s.bars.map(function (h) {
+        return '<i style="height:' + h + '%"></i>';
+      }).join('');
+
+      btn.innerHTML =
+        '<span class="snd-play" aria-hidden="true">' +
+          '<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9.5-5.5L4 2.5z"/></svg>' +
+        '</span>' +
+        '<span class="snd-info">' +
+          '<span class="snd-row-top">' +
+            '<span class="snd-name">' + s.name + '</span>' +
+            '<span class="snd-dur">' + s.ms + ' мс</span>' +
+          '</span>' +
+          '<span class="snd-desc">' + s.desc + '</span>' +
+          '<span class="snd-wave" aria-hidden="true">' + barsHtml + '</span>' +
+        '</span>';
+
+      btn.addEventListener('click', function () { playSound(s.id); });
+      cardsById[s.id] = btn;
+      (s.group === 'kill' ? killGrid : hitGrid).appendChild(btn);
+    });
+
+    var comboTimers = [];
+    btnCombo.addEventListener('click', function () {
+      comboTimers.forEach(clearTimeout);
+      comboTimers = [];
+      btnCombo.classList.add('playing');
+      playSound('body');
+      comboTimers.push(setTimeout(function () { playSound('body'); }, 220));
+      comboTimers.push(setTimeout(function () { playSound('kill_head'); }, 450));
+      comboTimers.push(setTimeout(function () { btnCombo.classList.remove('playing'); }, 820));
+    });
+
+    /* ===== 2. CLICK-TO-ZOOM 2K LIGHTBOX ===== */
+    var zoomNodes = Array.prototype.slice.call(document.querySelectorAll('[data-zoom]'));
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lbImg');
+    var lbCaption = document.getElementById('lbCaption');
+    var lbCounter = document.getElementById('lbCounter');
+    var curIdx = 0;
+
+    function showLb(index) {
+      curIdx = (index + zoomNodes.length) % zoomNodes.length;
+      var node = zoomNodes[curIdx];
+      lbImg.src = node.getAttribute('data-zoom');
+      lbImg.alt = node.getAttribute('data-caption') || '';
+      lbCaption.textContent = node.getAttribute('data-caption') || '';
+      lbCounter.textContent = (curIdx + 1) + ' / ' + zoomNodes.length;
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLb() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    zoomNodes.forEach(function (node, idx) {
+      node.addEventListener('click', function () { showLb(idx); });
+    });
+
+    document.getElementById('lbPrev').addEventListener('click', function (e) { e.stopPropagation(); showLb(curIdx - 1); });
+    document.getElementById('lbNext').addEventListener('click', function (e) { e.stopPropagation(); showLb(curIdx + 1); });
+    document.getElementById('lbClose').addEventListener('click', function (e) { e.stopPropagation(); closeLb(); });
+    lb.addEventListener('click', function (e) {
+      if (e.target === lb) closeLb();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') showLb(curIdx - 1);
+      else if (e.key === 'ArrowRight') showLb(curIdx + 1);
+    });
+
+    var touchStartX = 0;
+    lb.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (e.changedTouches.length === 1) {
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 50) showLb(curIdx + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+
+    /* ===== 3. ACTIVE NAV PILL HIGHLIGHT ON SCROLL ===== */
+    var navPills = Array.prototype.slice.call(document.querySelectorAll('.nav-pill'));
+    var sections = navPills.map(function (a) {
+      return document.querySelector(a.getAttribute('href'));
+    }).filter(Boolean);
+
+    if ('IntersectionObserver' in window && sections.length) {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (ent) {
+          if (ent.isIntersecting) {
+            var id = '#' + ent.target.id;
+            navPills.forEach(function (a) {
+              var on = a.getAttribute('href') === id;
+              a.classList.toggle('active', on);
+            });
+          }
+        });
+      }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+      sections.forEach(function (s) { obs.observe(s); });
+    }
+  })();
+  </script>
+</body>
+</html>
