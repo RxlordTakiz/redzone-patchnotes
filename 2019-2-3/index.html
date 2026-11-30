@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0D0C0B">
-  <title>REDZONE 2019.2.3 — Патчноут [28.11.2026]</title>
+  <title>REDZONE 2019.2.5 — Патчноут [30.11.2026]</title>
   <meta name="description" content="Обновление REDZONE 2019.2.3: объёмная 3D-погода, молнии и 4-фазный Выброс, пространственный 3D-звук и 7 новых звуков попаданий/убийств ЧЗО, ребаланс отдачи всех 117 стволов, обновлённый экран смерти, уровни заражений 100–400, ребаланс 148 костюмов и большой пакет исправлений.">
 
   <!-- OpenGraph / VK / Telegram / Discord -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="REDZONE">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="REDZONE 2019.2.3 — Патчноут [28.11.2026]">
+  <meta property="og:title" content="REDZONE 2019.2.5 — Патчноут [30.11.2026]">
   <meta property="og:description" content="Объёмная 3D-погода, молнии и Выброс • 3D-звук и 7 звуков ЧЗО • Ребаланс отдачи всех 117 стволов (−20% / −50%) • Новый экран смерти • Заражения 100–400 и 148 костюмов • UDP-транспорт и исправления.">
   <meta property="og:url" content="https://rxlordtakiz.github.io/redzone-patchnotes/2019-2-3/">
   <meta property="og:image" content="https://rxlordtakiz.github.io/redzone-patchnotes/2019-2-3/assets/img/00_hero_cover_redzone_2019_2_3.png">
@@ -24,7 +24,7 @@
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="REDZONE 2019.2.3 — Патчноут [28.11.2026]">
+  <meta name="twitter:title" content="REDZONE 2019.2.5 — Патчноут [30.11.2026]">
   <meta name="twitter:description" content="Объёмная 3D-погода и Выброс, пространственный 3D-звук и 7 звуков ЧЗО, ребаланс отдачи всех 117 стволов, новый Киллтаб, заражения 100–400 и исправления.">
   <meta name="twitter:image" content="https://rxlordtakiz.github.io/redzone-patchnotes/2019-2-3/assets/img/00_hero_cover_redzone_2019_2_3.png">
 
@@ -985,7 +985,7 @@
       <a class="brand" href="#top">
         <span class="brand-mark" aria-hidden="true"></span>
         <span>REDZONE</span>
-        <span class="brand-ver">2019.2.3</span>
+        <span class="brand-ver">2019.2.5</span>
       </a>
       <nav class="nav-pills" aria-label="Разделы патчноута">
         <a class="nav-pill" href="#weather">Погода и Выброс</a>
@@ -1008,7 +1008,7 @@
       </div>
       <div class="hero-body">
         <div class="hero-meta-row">
-          <span class="badge badge-terra">ОБНОВЛЕНИЕ 2019.2.3</span>
+          <span class="badge badge-terra">ОБНОВЛЕНИЕ 2019.2.5</span>
           <span class="badge">28.11.2026</span>
           <span class="badge badge-cyan">ПОЛНЫЙ ПАТЧНОУТ</span>
         </div>
@@ -1038,14 +1038,14 @@
       </div>
     </section>
 
-    <!-- HOTFIX 2019.2.4 NOTICE -->
-    <aside class="hotfix-banner bracketed" role="note" aria-label="Уведомление о хотфиксе 2019.2.4">
+    <!-- HOTFIX 2019.2.5 NOTICE -->
+    <aside class="hotfix-banner bracketed" role="note" aria-label="Уведомление о хотфиксе 2019.2.5">
       <div class="hotfix-banner-head">
-        <span class="badge badge-amber">ХОТФИКС 2019.2.4</span>
+        <span class="badge badge-amber">ХОТФИКС 2019.2.5</span>
         <span class="badge">ОПТИМИЗАЦИЯ FPS</span>
       </div>
       <p>
-        <strong>Хотфикс 2019.2.4:</strong> новая 3D-погода, объёмные облака и капли временно откачены к базовой системе ради стабильно высокого FPS — полноценная объёмная погода вернётся вместе с переходом на собственный рендер REDZONE. Все остальные изменения 2019.2.3 (3D-звук, звуки ЧЗО, ребаланс отдачи, киллтаб, лаунчер 1.0.42.0 и багфиксы) работают в полном объёме.
+        <strong>Хотфикс 2019.2.5:</strong> новая 3D-погода, объёмные облака и капли временно откачены к базовой системе ради стабильно высокого FPS — полноценная объёмная погода вернётся вместе с переходом на собственный рендер REDZONE. Все остальные изменения 2019.2.3 (3D-звук, звуки ЧЗО, ребаланс отдачи, киллтаб, лаунчер 1.0.42.0 и багфиксы) работают в полном объёме.
       </p>
     </aside>
 
@@ -1113,7 +1113,7 @@
       <div class="sec-header">
         <span class="sec-num accent-terra">01</span>
         <h2>Объёмная 3D-погода, молнии и Выброс</h2>
-        <span class="badge badge-amber" style="margin-left:auto;">Временно откачено в 2019.2.4</span>
+        <span class="badge badge-amber" style="margin-left:auto;">Временно откачено в 2019.2.5</span>
       </div>
       <p class="sec-intro">
         Погодная система переведена на единый <strong>10-стадийный цикл</strong> (ясно, облачно, пасмурно, морось, лёгкий дождь, ливень, гроза, туман, снег, метель) со сферическим 3D-небом, объёмными многослойными 3D-облаками, стелющимся 3D-туманом и плавными атмосферными переходами.
@@ -1920,5 +1920,26 @@
     }
   })();
   </script>
+<!-- REDZONE_2019_2_5_START -->
+    <section id="update-2019-2-5" class="bracketed" style="margin: 0 0 26px 0; padding: 20px 22px; background: linear-gradient(180deg, rgba(224,98,68,0.10) 0%, #141312 100%); border-color: rgba(224,98,68,0.45);">
+      <div class="hero-meta-row" style="margin-bottom: 10px;">
+        <span class="badge badge-terra">ОБНОВЛЕНИЕ 2019.2.5 • 30.11.2026</span>
+        <span class="badge badge-cyan">ENGINE 3.0 • OPENGL 4.5</span>
+        <span class="badge">АКТУАЛЬНАЯ ВЕРСИЯ LIVE</span>
+      </div>
+      <h2 style="font-size: 21px; font-weight: 800; color: #F7F4EE; margin-bottom: 10px;">
+        Что обновлено и исправлено в REDZONE 2019.2.5 (дополнение к 2019.2.3–2019.2.4)
+      </h2>
+      <ul style="list-style: none; display: grid; gap: 8px; padding: 0; color: #D6D0C6; font-size: 14.8px;">
+        <li><strong style="color:#F7F4EE;">• Новый рендер Engine 3.0 (OpenGL 4.5 AZDO) и возврат FPS:</strong> возвращены объёмные 3D-облака и погода на оптимизированном quarter-res raymarching с темпоральной репроекцией (+80% к FPS относительно ранней сборки облаков).</li>
+        <li><strong style="color:#F7F4EE;">• Чистые облака без «волн» и ряби:</strong> волновой фазовый jitter заменён на темпорально вращаемый IGN, убраны артефакты и размытие по краям экрана.</li>
+        <li><strong style="color:#F7F4EE;">• Исправлена «прилипающая» к экрану тень (SSAO):</strong> нормализованы производные в шейдере SSAO — полностью исчезла тёмная горизонтальная полоса в нижней части экрана на близкой дистанции в 2K.</li>
+        <li><strong style="color:#F7F4EE;">• Исправлены 3D-надписи NPC на фоне облаков:</strong> разделён проход неба и мирового тумана — таблички и полоски HP больше не пропадают на фоне неба.</li>
+        <li><strong style="color:#F7F4EE;">• Исправлена модель и физика регдолла NPC:</strong> исправлена UV-развёртка скинов на MCSA-модели (больше не исчезают правая рука/нога и не путаются текстуры) и суставы скелета — трупы NPC выглядят цельно и естественно.</li>
+        <li><strong style="color:#F7F4EE;">• Выброс 4.5 минуты и синхронизация урона с туманом:</strong> общая длительность Выброса увеличена до 5400 тиков (4.5 мин), урон вне укрытий теперь начинается синхронно с наступлением багрового тумана (фаза 0.46).</li>
+        <li><strong style="color:#F7F4EE;">• Лаунчер 1.0.43 + быстрый REDZONE.exe:</strong> кэш проверки неизменённых ассетов на HDD, стабильная лента новостей и мгновенное окно обновления после входа.</li>
+      </ul>
+    </section>
+<!-- REDZONE_2019_2_5_END -->
 </body>
 </html>
